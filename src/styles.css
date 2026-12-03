@@ -177,8 +177,6 @@
 .header-inner { max-width: 1400px; height: 100%; margin: auto; display: flex; align-items: center; justify-content: space-between; padding: 10px 5%; gap: 24px; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; flex-shrink: 0; }
 .brand img { width: 76px; height: 80px; object-fit: contain; }
-.brand-text { font-family: var(--font-display); font-size: 20px; font-weight: 600; line-height: 1.08; }
-.brand-text small { display: block; font-family: var(--font-sans); font-size: 8px; font-weight: 600; margin-top: 7px; }
 .desktop-nav { display: flex; align-items: center; gap: 28px; font-size: 12px; font-weight: 600; }
 .nav-link { position: relative; padding: 14px 0; text-decoration: none; }
 .nav-link.active { color: var(--primary); }
@@ -302,7 +300,6 @@
   .mobile-trigger { display: inline-flex; }
   .site-header { height: 86px; }
   .brand img { width: 60px; height: 64px; }
-  .brand-text { font-size: 17px; }
   .hero { min-height: 760px; align-items: start; }
   .hero-content { width: 100%; padding-top: 48px; padding-bottom: 360px; }
   .hero-art { height: 400px; top: auto; bottom: 0; object-position: 100% 80%; width: 180%; left: -80%; }
@@ -343,7 +340,6 @@
 }
 @media (max-width: 400px) {
   .hero h1 { font-size: 52px; }
-  .brand-text { font-size: 15px; }
   .brand img { width: 50px; }
   .story-item h3 { font-size: 20px; }
   .stat-number.small { font-size: 30px; }

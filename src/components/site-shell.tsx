@@ -10,7 +10,7 @@ export function SiteHeader() {
  const pathname = useRouterState({ select: s => s.location.pathname });
  useEffect(() => { setOpen(false); }, [pathname]);
  return <header className="site-header"><div className="header-inner">
- <Link to="/" className="brand" aria-label="OMWANA OMULENZI home"><img src={logo.url} alt="OMWANA OMULENZI shield logo"/><span className="brand-text">OMWANA<br/>OMULENZI<small>UNSEEN. UNHEARD.</small></span></Link>
+ <Link to="/" className="brand" aria-label="OMWANA OMULENZI home"><img src={logo.url} alt="OMWANA OMULENZI shield logo"/></Link>
  <nav className="desktop-nav" aria-label="Main navigation">{navigation.map(n => <Link className={`nav-link ${pathname === n.to || (n.to !== '/' && pathname.startsWith(`${n.to}/`)) ? 'active' : ''}`} to={n.to} key={n.to} aria-current={pathname === n.to ? 'page' : undefined}>{n.label}</Link>)}<Button asChild variant="help"><Link to="/help"><Heart size={14}/>Need Help?<ArrowUpRight size={14}/></Link></Button></nav>
  <Button ref={trigger} className="mobile-trigger" variant="ghost" size="icon" aria-label={open ? 'Close navigation' : 'Open navigation'} aria-expanded={open} aria-controls="mobile-navigation" onClick={() => setOpen(!open)}>{open ? <X/> : <Menu/>}</Button>
  </div>{open && <nav id="mobile-navigation" className="mobile-menu" aria-label="Mobile navigation" onKeyDown={e => { if (e.key === 'Escape') { setOpen(false); trigger.current?.focus(); } }}>{navigation.map(n => <Link to={n.to} key={n.to} onClick={() => setOpen(false)}>{n.label}</Link>)}<Button asChild variant="help"><Link to="/help" onClick={() => setOpen(false)}>Need Help?<ArrowUpRight/></Link></Button></nav>}</header>;
