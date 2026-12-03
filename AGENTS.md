@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the public educational site frontend-only with static typed content in src/lib/content.ts; no user data is needed and sensitive disclosures must not be collected.
+- Use shared shell and editorial components with file-based main and article/story routes; layout routes render Outlet so detail pages can mount independently.
+- Keep colours, fonts, layout styles and motion in the global design system, and use semantic Button variants so visual identity remains consistent.
+- Store site imagery using CDN asset pointers, except the small local favicon, to keep the source repository lightweight.
