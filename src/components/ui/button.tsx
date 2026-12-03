@@ -9,9 +9,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        campaign: "bg-ink text-parchment border border-ink hover:bg-ink/90 rounded-md",
-        paper: "bg-parchment text-ink border border-parchment hover:bg-parchment/90 rounded-md",
-        help: "bg-ochre text-ink border border-ochre hover:bg-ochre/80 rounded-md",
+        campaign: "bg-ink text-parchment border border-ink hover:bg-ink/90 rounded-none",
+        paper: "bg-parchment text-ink border border-parchment hover:bg-parchment/90 rounded-none",
+        help: "bg-ochre text-ink border border-ochre hover:bg-ochre/80 rounded-none",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
