@@ -22,3 +22,11 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Deploy on Vercel
+
+Import this GitHub repository into Vercel and use `npm run build` as the build
+command. Nitro is configured to create Vercel's server-rendered output; leave
+the output directory setting at its default so Vercel can detect the generated
+Build Output API files. Pushes to the connected production branch deploy
+automatically, and pull requests get preview deployments.
