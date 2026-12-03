@@ -80,22 +80,22 @@
 
 :root {
   --radius: 0.375rem;
-  --background: oklch(0.965 0.007 75);
-  --foreground: oklch(0.31 0.011 255);
-  --card: oklch(0.99 0.003 75);
+  --background: oklch(0.9651 0.0074 80.72);
+  --foreground: oklch(0.3112 0.0106 253.99);
+  --card: oklch(0.985 0.008 80.72);
   --card-foreground: var(--foreground);
   --popover: var(--background);
   --popover-foreground: var(--foreground);
-  --ink: oklch(0.281 0.031 253);
-  --terracotta: oklch(0.594 0.152 40);
-  --ochre: oklch(0.772 0.142 78);
-  --parchment: oklch(0.965 0.007 75);
+  --ink: oklch(0.2805 0.0308 252.71);
+  --terracotta: oklch(0.5987 0.1506 39.72);
+  --ochre: oklch(0.7728 0.1395 78.45);
+  --parchment: oklch(0.9651 0.0074 80.72);
   --primary: var(--terracotta);
-  --primary-foreground: oklch(0.99 0.003 75);
+  --primary-foreground: oklch(0.985 0.008 80.72);
   --secondary: var(--ochre);
   --secondary-foreground: var(--ink);
-  --muted: oklch(0.923 0.014 75);
-  --muted-foreground: oklch(0.475 0.014 255);
+  --muted: oklch(0.923 0.014 80);
+  --muted-foreground: oklch(0.475 0.014 254);
   --accent: var(--ochre);
   --accent-foreground: var(--ink);
   --destructive: oklch(0.55 0.18 30);
