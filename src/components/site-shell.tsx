@@ -31,17 +31,10 @@ export function SiteHeader() {
         }
       }}
     >
-      <div className={`header-inner${pathname === "/" ? " home-header-inner" : ""}`}>
-        {pathname !== "/" && (
-          <Link to="/" className="brand" aria-label="OMWANA OMULENZI home">
-            <img src="/logo.png" alt="OMWANA OMULENZI shield logo" />
-            <span className="brand-wordmark">
-              <strong>OMWANA</strong>
-              <strong>OMULENZI</strong>
-              <small>Education · Awareness · Uganda</small>
-            </span>
-          </Link>
-        )}
+      <div className="header-inner">
+        <Link to="/" className="header-brand" aria-label="OMWANA OMULENZI home">
+          <img src="/logo.png" alt="OMWANA OMULENZI" />
+        </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           {navigation.map((item) => {
             const active =

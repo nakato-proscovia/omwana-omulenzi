@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Closing, FeaturedStoryCarousel, ResourceList } from "@/components/editorial";
-import { pageHead, surveySource } from "@/lib/content";
+import { pageHead } from "@/lib/content";
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
@@ -52,64 +52,80 @@ function Home() {
           <span className="hero-image-note">A space to be seen. A voice that matters.</span>
         </div>
       </section>
-      <section className="section reality-section">
-        <div className="container-wide reality-grid">
-          <div>
-            <div className="eyebrow text-primary">The unseen reality</div>
-            <h2 className="section-title">
-              Behind the silence,
-              <br />
-              <em>there is a story.</em>
-            </h2>
-            <p className="section-intro">
-              Violence does not only affect girls. Boys experience harm too—but expectations about
-              strength and masculinity can make it harder to speak or seek support.
-            </p>
-            <Link className="text-link mt-6" to="/about">
-              Understand the issue <ArrowUpRight size={17} />
-            </Link>
-          </div>
-          <div>
+      <section className="section reality-section" aria-labelledby="unseen-reality-title">
+        <div className="container-wide">
+          <div className="reality-dashboard">
+            <div className="reality-heading">
+              <div className="eyebrow text-primary">The unseen reality</div>
+              <h2 id="unseen-reality-title" className="section-title">
+                Behind the silence,
+                <br />
+                <em>there is a story.</em>
+              </h2>
+              <p className="section-intro">
+                Violence does not only affect girls. Boys experience harm too—but expectations about
+                strength and masculinity can make it harder to speak or seek support.
+              </p>
+              <Link className="text-link mt-6" to="/about">
+                Understand the issue <ArrowUpRight size={17} />
+              </Link>
+            </div>
             <div className="stats">
-              <div className="stat">
-                <div className="stat-number">68%</div>
+              <article className="stat">
+                <div className="stat-meta">
+                  <span>Physical violence</span>
+                  <span className="stat-index" aria-hidden="true">
+                    01
+                  </span>
+                </div>
+                <h3 className="stat-number">68%</h3>
                 <p>of males aged 18–24 reported physical violence during childhood.</p>
-              </div>
-              <div className="stat">
-                <div className="stat-number">17%</div>
+              </article>
+              <article className="stat">
+                <div className="stat-meta">
+                  <span>Sexual violence</span>
+                  <span className="stat-index" aria-hidden="true">
+                    02
+                  </span>
+                </div>
+                <h3 className="stat-number">17%</h3>
                 <p>of males aged 18–24 reported sexual violence during childhood.</p>
-              </div>
-              <div className="stat">
-                <div className="stat-number small">
+              </article>
+              <article className="stat">
+                <div className="stat-meta">
+                  <span>What silence can hide</span>
+                  <span className="stat-index" aria-hidden="true">
+                    03
+                  </span>
+                </div>
+                <h3 className="stat-number small">
                   Too often,
                   <br />
                   unspoken.
-                </div>
+                </h3>
                 <p>
                   Harmful expectations can make asking for help feel difficult. No boy should have
                   to face harm alone.
                 </p>
-              </div>
-              <div className="stat">
-                <div className="stat-number small">
+              </article>
+              <article className="stat">
+                <div className="stat-meta">
+                  <span>A reminder</span>
+                  <span className="stat-index" aria-hidden="true">
+                    04
+                  </span>
+                </div>
+                <h3 className="stat-number small">
                   Every boy
                   <br />
                   matters.
-                </div>
+                </h3>
                 <p>
                   Safety and care are not things a child needs to earn. They are things every child
                   deserves.
                 </p>
-              </div>
+              </article>
             </div>
-            <p className="source-note">
-              Source:{" "}
-              <a className="underline" href={surveySource} target="_blank" rel="noreferrer">
-                Uganda Violence Against Children Survey: Key Facts and Messages, 2018 ↗
-              </a>
-              . These are retrospective childhood experiences reported by young adults, not current
-              prevalence among 13–17-year-olds.
-            </p>
           </div>
         </div>
       </section>
