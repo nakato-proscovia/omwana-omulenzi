@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Closing, FeaturedStoryCarousel, ResourceList } from "@/components/editorial";
-import { pageHead } from "@/lib/content";
+import { audiences, pageHead } from "@/lib/content";
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
@@ -229,32 +229,35 @@ function Home() {
           </div>
         </div>
       </section>
-      <section className="section community-section">
-        <div className="container-wide community-grid">
-          <div>
-            <div className="eyebrow text-primary">It takes all of us</div>
-            <h2 className="section-title">
-              Safer communities
-              <br />
-              <em>start with us.</em>
-            </h2>
-            <p className="section-intro">
-              At home, in school, on the playing field—every caring conversation can make a
-              difference. Find practical ways to listen, support and protect.
-            </p>
-          </div>
-          <div className="audience-list">
-            {[
-              "Parents & caregivers",
-              "Teachers & school counsellors",
-              "Youth mentors & community leaders",
-              "Friends & peers",
-            ].map((a) => (
-              <Link className="audience-link" to="/communities" key={a}>
-                {a}
-                <ArrowUpRight size={22} />
-              </Link>
-            ))}
+      <section className="section community-section" aria-labelledby="community-heading">
+        <div className="container-wide">
+          <div className="community-panel community-grid">
+            <div>
+              <div className="eyebrow text-primary">It takes all of us</div>
+              <h2 id="community-heading" className="section-title">
+                Safer communities
+                <br />
+                <em>start with us.</em>
+              </h2>
+              <p className="section-intro">
+                At home, in school, on the playing field—every caring conversation can make a
+                difference. Find practical ways to listen, support and protect.
+              </p>
+            </div>
+            <div className="audience-steps">
+              {audiences.map((audience, index) => (
+                <Link className="audience-step" to="/communities" key={audience.id}>
+                  <span className="audience-step-copy">
+                    <strong>{audience.label}</strong>
+                    <small>{audience.intro}</small>
+                  </span>
+                  <ArrowUpRight className="audience-step-icon" size={18} aria-hidden="true" />
+                  <span className="audience-step-number" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
