@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-reac
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
+import { useEducationAssistant } from "@/components/education-assistant-context";
 import { resources, stories, type ContentSection } from "@/lib/content";
 
 export const storyImagePaths = [
@@ -266,16 +267,16 @@ export function HelpAside({ related }: { related?: string }) {
 }
 
 export function Closing() {
+  const { startConversation } = useEducationAssistant();
+
   return (
     <section className="closing">
       <div className="container-wide">
         <div className="eyebrow justify-center mb-5">A conversation can be a beginning</div>
         <h2>Let’s make it easier for every boy to speak, and safer for every boy to be heard.</h2>
         <div className="hero-actions">
-          <Button variant="paper" size="lg" asChild>
-            <Link to="/communities">
-              Start a Conversation <ArrowUpRight />
-            </Link>
+          <Button variant="paper" size="lg" onClick={startConversation}>
+            Start a Conversation <ArrowUpRight />
           </Button>
           <Button variant="campaign" size="lg" asChild>
             <Link to="/learn">

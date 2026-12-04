@@ -13,7 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader, SiteFooter } from "@/components/site-shell";
-import { EducationAssistant } from "@/components/education-assistant";
+import { EducationAssistantProvider } from "@/components/education-assistant";
 
 function NotFoundComponent() {
   return (
@@ -127,12 +127,13 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <a className="skip-link" href="#main-content">Skip to content</a>
-      <SiteHeader />
-      <main id="main-content"><Outlet /></main>
-      <SiteFooter />
-      <EducationAssistant />
+      <EducationAssistantProvider>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <a className="skip-link" href="#main-content">Skip to content</a>
+        <SiteHeader />
+        <main id="main-content"><Outlet /></main>
+        <SiteFooter />
+      </EducationAssistantProvider>
     </QueryClientProvider>
   );
 }
