@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageOpening, HelpAside, Closing } from "@/components/editorial";
+import { HelpAside, Closing } from "@/components/editorial";
 import { pageHead } from "@/lib/content";
 export const Route = createFileRoute("/about")({
   head: () =>
@@ -12,10 +12,13 @@ export const Route = createFileRoute("/about")({
 function About() {
   return (
     <>
-      <PageOpening eyebrow="The initiative" title="Seen. Heard. Supported.">
-        Every Child Deserves Safety. Boys and young men aged 18–25 in Uganda deserve to be seen,
-        heard and supported.
-      </PageOpening>
+      <section className="about-hero-banner" aria-label="About the initiative">
+        <img
+          src="/about-banner.png"
+          alt="OMWANA OMULENZI — Unseen, Unheard. Every Child Deserves Safety. Every Boy Deserves a Voice."
+          fetchPriority="high"
+        />
+      </section>
       <div className="container-wide article-layout">
         <article className="article-content">
           <h2>A name that brings boys into the conversation</h2>
